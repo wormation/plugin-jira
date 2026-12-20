@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "variables": {},
+  "flows": [
+    {
+      "key": "876fb915-c703-45d0-846b-fbe1f64a874c",
+      "name": "Jira · Read project issues",
+      "credentials": [
+        {
+          "type": "plugin:1aad6593da267c8f6b8d9d3916320fb1186b1eedd0081f02d1949066929c96c9",
+          "name": "Jira Cloud smoke account"
+        }
+      ],
+      "settings": {
+        "tags": [
+          "node-smoke-test"
+        ]
+      },
+      "definition": {
+        "nodes": [
+          {
+            "id": "start",
+            "type": "trigger.start",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "config": {}
+          },
+          {
+            "id": "search",
+            "type": "tenantpkg.jira.jira.issues@0.1.0:a1101638f4ac9d21e7db8001c34556092137e5235b710751bde94c33ce639594",
+            "position": {
+              "x": 260,
+              "y": 0
+            },
+            "config": {
+              "operation": "search",
+              "credential": "rustmation:credential:0",
+              "jql": "project = OPS ORDER BY key"
+            }
+          },
+          {
+            "id": "split",
+            "type": "core.splitOut",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "config": {
+              "field": "issues",
+              "outputField": "issue"
+            }
+          },
+          {
+            "id": "get",
+            "type": "tenantpkg.jira.jira.issues@0.1.0:a1101638f4ac9d21e7db8001c34556092137e5235b710751bde94c33ce639594",
+            "position": {
+              "x": 780,
+              "y": 0
+            },
+            "config": {
+              "operation": "get",
+              "credential": "rustmation:credential:0",
+              "issue": "{{ $json.issue.key }}"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "search"
+          },
+          {
+            "from": "search",
+            "to": "split"
+          },
+          {
+            "from": "split",
+            "to": "get"
+          }
+        ]
+      }
+    }
+  ]
+}

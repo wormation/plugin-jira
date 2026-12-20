@@ -1,0 +1,35 @@
+id = "jira"
+version = "0.1.0"
+protocol = "0.3.0"
+kinds = ["jira.issues", "jira.versions", "jira.components"]
+hosts = ["api.atlassian.com"]
+icon = "list-todo"
+
+[execution."jira.issues"]
+automatic_retry = false
+requires = ["expressions", "batch", "http"]
+
+[execution."jira.versions"]
+automatic_retry = false
+requires = ["expressions", "batch", "http"]
+
+[execution."jira.components"]
+automatic_retry = false
+requires = ["expressions", "batch", "http"]
+
+[[credential_types]]
+id = "account"
+label = "Jira Cloud connection"
+service_url = { label = "Jira Cloud API gateway", path = true, placeholder = "https://api.atlassian.com/ex/jira/<cloudId>", description = "Use the cloud ID from your site's /_edge/tenant_info response." }
+expose = true
+test_path = "/rest/api/3/myself"
+fields = [
+  { name = "email", label = "Atlassian account email", secret = false },
+  { name = "token", label = "Scoped Jira API token", secret = true }
+]
+auth = { kind = "basic", username = "email", password = "token" }
+
+[[credential_bindings]]
+type = "account"
+kinds = ["jira.issues", "jira.versions", "jira.components"]
+required = true
