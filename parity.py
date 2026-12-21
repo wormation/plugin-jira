@@ -73,17 +73,17 @@ class Recorder:
         return self.responses.pop(0)
 
 
-def install(api, call, bundle):
+def install(api, call, bundle, marketplace):
     data = json.loads(bundle.read_bytes())
     component = base64.b64decode(data["component"], validate=True)
-    if Path("plugin.wasm").exists():
+    if not marketplace and Path("plugin.wasm").exists():
         assert Path("plugin.wasm").read_bytes() == component
     digest = hashlib.sha256(component).hexdigest()
     kinds = {
         key: f"tenantpkg.jira.jira.{key}@0.1.0:{digest}"
         for key in ("issues", "versions", "components")
     }
-    plugin = api.install(call, bundle)
+    plugin = api.install(call, bundle, "wormation/plugin-jira" if marketplace else None)
     assert set(kinds.values()) == set(plugin["kinds"]) and plugin["requestedHosts"] == [
         HOST
     ]
@@ -552,6 +552,7 @@ def failures(api, call, kinds, account, recipe, activation, rec):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wormation", type=Path, default=Path("../../wormation"))
+    parser.add_argument("--marketplace", action="store_true")
     parser.add_argument(
         "--bundle", type=Path, default=Path("target/jira.wormation-plugin")
     )
@@ -568,7 +569,7 @@ def main():
     rec = Recorder()
     with tempfile.TemporaryFile() as logs:
         with api.tenant(rec.respond, log=logs, trace=True) as call:
-            kinds, recipe, activation = install(api, call, args.bundle)
+            kinds, recipe, activation = install(api, call, args.bundle, args.marketplace)
             operations = discovery(call, kinds, recipe)
             account = credential(call, recipe)
             rec.expect((200, {"accountId": "fixture"}))

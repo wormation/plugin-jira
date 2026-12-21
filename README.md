@@ -1,6 +1,6 @@
 # Jira Cloud for Wormation
 
-Local candidate `jira` 0.1.0 adds three nodes under **Integrations**:
+`jira` 0.1.0 adds three nodes under **Integrations**:
 **Jira Issues**, **Jira Releases** and **Jira Components**. They use Jira
 Cloud REST v3. Data Center, OAuth, Compass, Agile, Service Management,
 attachments, triggers, deletion and bulk endpoints are outside this version.
@@ -129,7 +129,9 @@ worker built by running `python3 -B crates/plugin-host/fixtures/mock_worker.py`
 from the core checkout. The editor check also uses Chromium through
 Playwright. The fixtures use a disposable database and synthetic responses.
 They never need an Atlassian account. Omit `--export-smoke` to compare with
-the committed example when testing the exact local component.
+the committed example when testing the matching component. For a published
+bundle, add `--marketplace` to check the release origin, signature status
+and digest during installation.
 
 The tag workflow uses the shared release action. After publication, compare
 the Marketplace digest with the approved release, verify signature policy,
