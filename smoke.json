@@ -7,7 +7,7 @@
       "name": "Jira · Read project issues",
       "credentials": [
         {
-          "type": "plugin:1aad6593da267c8f6b8d9d3916320fb1186b1eedd0081f02d1949066929c96c9",
+          "type": "plugin:21e4f3149d5ff2b70087635d21fd09365d74cca6f80e35058877434258a7fe3c",
           "name": "Jira Cloud smoke account"
         }
       ],
@@ -29,7 +29,7 @@
           },
           {
             "id": "search",
-            "type": "tenantpkg.jira.jira.issues@0.1.0:a1101638f4ac9d21e7db8001c34556092137e5235b710751bde94c33ce639594",
+            "type": "tenantpkg.jira.jira.issues@0.1.0:2ae48fc50a58733a19882cb9022d9713a0cfbce8be5a2358acae59b3d4394c50",
             "position": {
               "x": 260,
               "y": 0
@@ -54,7 +54,7 @@
           },
           {
             "id": "get",
-            "type": "tenantpkg.jira.jira.issues@0.1.0:a1101638f4ac9d21e7db8001c34556092137e5235b710751bde94c33ce639594",
+            "type": "tenantpkg.jira.jira.issues@0.1.0:2ae48fc50a58733a19882cb9022d9713a0cfbce8be5a2358acae59b3d4394c50",
             "position": {
               "x": 780,
               "y": 0
